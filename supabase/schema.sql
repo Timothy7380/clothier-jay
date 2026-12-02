@@ -80,6 +80,12 @@ drop policy if exists "admin delete photos" on storage.objects;
 create policy "admin delete photos" on storage.objects for delete
   using (bucket_id = 'product-photos' and public.is_admin());
 
+-- Data API access (RLS above still decides who can do what).
+grant usage on schema public to anon, authenticated;
+grant select on public.products, public.settings to anon, authenticated;
+grant insert, update, delete on public.products, public.settings to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 insert into public.settings (id) values (1) on conflict do nothing;
 
 insert into public.products (id,name,cat,size,price,tag,img,sold,hidden,sort) values
