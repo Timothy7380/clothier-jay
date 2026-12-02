@@ -52,6 +52,22 @@ input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-rad
 .toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-140%);background:#1a1512;color:#fff;padding:10px 16px;border-radius:12px;z-index:20;transition:transform .25s;font-weight:500}
 .toast.on{transform:translate(-50%,0)}
 [hidden]{display:none!important}
+
+/* responsive */
+@media (max-width:359px){.row{grid-template-columns:76px minmax(0,1fr)}.pic{width:76px;height:76px}.top b{font-size:19px}}
+@media (min-width:700px){
+  .wrap{max-width:none;padding-bottom:56px}
+  .top{padding-left:max(16px,calc((100vw - 1000px)/2));padding-right:max(16px,calc((100vw - 1000px)/2))}
+  .status,#login,#app{max-width:1000px;margin-left:auto;margin-right:auto}
+  #login{max-width:440px}
+  .status{margin-top:16px}
+  #app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;padding:0 16px}
+  #app>.panel{margin:16px 0}
+  #app>.panel:nth-of-type(3),#app>p{grid-column:1/-1}
+  #list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px}
+  .row{grid-template-columns:110px minmax(0,1fr)}.pic{width:110px;height:110px}
+}
+@media (min-width:1100px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>

@@ -136,6 +136,53 @@ select{width:100%;font:inherit;font-size:16px;border-radius:12px;border:1.5px so
 .del{min-height:44px;border:1.5px solid var(--line);background:none;border-radius:12px;padding:0 12px;font-weight:700;color:var(--red)}
 .msgok{font-size:13px;color:#1fa855;min-height:1em}
 .search{margin-bottom:8px}
+
+/* ---------- responsive: phones → tablets → desktops ---------- */
+.h0{left:calc(12% - var(--h) / 2)}.h1{left:calc(37% - var(--h) / 2)}.h2{left:calc(63% - var(--h) / 2)}.h3{left:calc(88% - var(--h) / 2)}
+@media (max-width:479px){.h3{display:none}.h0{left:calc(19% - var(--h) / 2)}.h1{left:calc(50% - var(--h) / 2)}.h2{left:calc(81% - var(--h) / 2)}}
+:root{--pad:max(16px,calc((100vw - 1200px)/2))}
+.app{max-width:none;box-shadow:none}
+.top,.hero,.chips,.sec,.grid{padding-left:var(--pad);padding-right:var(--pad)}
+.stage{margin:0 calc(var(--pad) * -1)}
+.note{margin-left:var(--pad);margin-right:var(--pad)}
+.how{margin-left:var(--pad);margin-right:var(--pad)}
+.hero h1{font-size:clamp(32px,8.5vw,60px)}
+.hero p{font-size:clamp(16px,2.2vw,19px)}
+.hang{--h:118px;width:var(--h)}
+.hang img{width:var(--h);height:var(--h)}
+@media (max-width:359px){
+  .grid{gap:20px 8px}.tag{padding:24px 6px 10px}.tag h3{font-size:14px}.price{font-size:15px}
+  .add{width:40px;height:40px}.top b{font-size:19px}.top small{font-size:12px}
+  .hang{--h:96px}.stage{height:200px}.crest{width:112px;height:112px;margin-left:-56px}
+}
+@media (min-width:640px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 16px}
+  .hang{--h:150px}.stage{height:270px}
+  .crest{width:150px;height:150px;margin-left:-75px}
+  .how ol{columns:3;column-gap:28px}.how li{break-inside:avoid}
+}
+@media (min-width:900px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}
+  .hang{--h:180px}.stage{height:310px}
+  .crest{width:170px;height:170px;margin-left:-85px}
+  .chips{justify-content:center}
+  .tag h3{font-size:16px}
+  .bar{width:min(480px,calc(100% - 24px))}
+  .sheet{top:50%;bottom:auto;width:min(560px,92vw);max-height:88vh;border-radius:22px;transform:translate(-50%,-46%);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s .25s}
+  .sheet.on{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition:transform .25s ease,opacity .25s ease}
+  .grab{display:none}
+  .pv img{aspect-ratio:4/3}
+}
+@media (min-width:1200px){
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .hang{--h:200px}.stage{height:330px}
+}
+@media (hover:hover){
+  .tag{transition:transform .2s ease,box-shadow .2s ease}
+  .tag:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  .tag .pic img{transition:transform .35s ease}.tag:hover .pic img{transform:scale(1.04)}
+}
+@media (prefers-reduced-motion:reduce){.tag,.tag .pic img,.sheet{transition:none!important}.tag:hover{transform:none}.tag:hover .pic img{transform:none}}
 </style>
 <script src="config.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -239,7 +286,7 @@ let filter='All';
 
 /* hero: real pieces swinging on the rail, crest in front */
 const heroPicks=['DQHm6CQiu-Q','DQZZSv9CrhC','CspkJ5VIC7H','DQEOW53DNOZ'];
-$('#stage').insertAdjacentHTML('beforeend',heroPicks.map((id,i)=>`<div class="hang" style="left:calc(${[3,27,51,75][i]}% - 30px);--a:${i%2?3:-3}deg;animation-delay:${-i*.8}s"><img src="${'img/'+id+'.jpg'}" alt=""></div>`).join('')+`<img class="crest" src="img/logo.jpg" alt="Clothier Jay crest">`);
+$('#stage').insertAdjacentHTML('beforeend',heroPicks.map((id,i)=>`<div class="hang h${i}" style="--a:${i%2?3:-3}deg;animation-delay:${-i*.8}s"><img src="${'img/'+id+'.jpg'}" alt=""></div>`).join('')+`<img class="crest" src="img/logo.jpg" alt="Clothier Jay crest">`);
 
 const cats=()=>['All',...CATS.filter(c=>live().some(p=>p.cat===c))];
 function renderChips(){if(!cats().includes(filter))filter='All';$('#chips').innerHTML=cats().map(c=>`<button class="chip" aria-pressed="${c===filter}" data-c="${c}">${c}</button>`).join('')}
